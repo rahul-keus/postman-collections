@@ -1,0 +1,13 @@
+meta {
+  name: Login page
+  seq: 1
+}
+
+auth {
+  mode: inherit
+}
+
+docs {
+  Phone + OTP login of an ops (Shield) user. Mission Control: `src/routes/(auth)/login`, `session.repository.ts`.
+  Run 1 → 2. Call 1 again while an OTP is pending to **resend** (the old OTP stops working).
+}

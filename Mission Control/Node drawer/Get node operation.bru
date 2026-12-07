@@ -1,0 +1,35 @@
+meta {
+  name: Get node operation
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{BASE_URL}}/v1/site_ops/get_node_operation
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "siteId": "6650f1c2a9b4e3d2c1f0a987",
+  //   "nodeId": "b8a1c3d4e5f6"
+  // }
+
+  {
+    "siteId": "",
+    "nodeId": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  The node's running operation and the last finished one. Mission Control polls this (~every 3 s) while a backup / restore / reboot / plugin install / template update runs. Needs `site:view`.
+
+  Reply `data`: `{ active?: NodeOperation, last?: NodeOperation }`. A NodeOperation:
+  `{ operationId, kind, status: running|succeeded|failed|unconfirmed, steps: [{ id, status, children? }], startedAt, finishedAt?, requestedBy, error?, context?, tracking? }`.
+}

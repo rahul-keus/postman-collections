@@ -1,0 +1,43 @@
+meta {
+  name: List template versions
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/v1/site_ops/list_template_versions
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "siteId": "6650f1c2a9b4e3d2c1f0a987",
+  //   "nodeId": "b8a1c3d4e5f6",
+  //   "templateId": "residential_standard:4.2.0",
+  //   "page": 1,
+  //   "limit": 20
+  // }
+
+  {
+    "siteId": "",
+    "nodeId": "",
+    "templateId": "",
+    "page": 1,
+    "limit": 20
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Every store version of the node's template, newest first. Needs `site:manage`.
+
+  - `templateId`: the node's **installed** template id from Get node configuration (`template.templateId`), e.g. `residential_standard:4.2.0`.
+  - `limit`: default 20, max 100.
+
+  Reply `data`: `{ name, versions: [{ templateId, version, latest, current?, publishedAt }], total, page, limit }`. Use a version's `templateId` as `targetTemplateId` below — never split it.
+}

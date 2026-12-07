@@ -1,0 +1,26 @@
+meta {
+  name: 3. Logout
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{BASE_URL}}/v1/user/logout_phone_session
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {}
+
+  {}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Ends the current session (identified by the bearer token + `x-session-id`). No body. Reply has no `data`.
+}

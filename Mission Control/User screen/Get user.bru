@@ -1,0 +1,33 @@
+meta {
+  name: Get user
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/v1/user/get_user
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "userId": "6650e0b1a8c3d2e1f0a9b876"
+  // }
+
+  {}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  One ops user. **Leave the body empty for yourself** (what Mission Control does). Send `userId` to read another user (needs `user:view`); if sent it must be non-empty.
+
+  Reply `data.user`: `{ id, givenName, email, phone, role, roleName?, createdAt, dateOfBirth?, profilePictureUrl }`.
+  `profilePictureUrl` is a presigned link valid 24 h (`""` when there is no photo).
+
+  Errors: 400 `VALIDATION_ERROR` (empty `userId`), 404 `USER_NOT_FOUND`.
+}

@@ -1,0 +1,53 @@
+meta {
+  name: Update site details
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{BASE_URL}}/v1/site_ops/update_site_details
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "siteId": "6650f1c2a9b4e3d2c1f0a987",
+  //   "client": {
+  //     "name": "Rohan Kapoor",
+  //     "address": "Plot 42, Jubilee Hills, Hyderabad",
+  //     "phone": "+919876543210",
+  //     "email": "rohan.kapoor@example.com",
+  //     "city": "Hyderabad",
+  //     "mapLink": null
+  //   }
+  // }
+
+  {
+    "siteId": "",
+    "client": {
+      "name": "",
+      "address": "",
+      "phone": "",
+      "email": "",
+      "city": "",
+      "mapLink": ""
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Client details drawer › Edit. Needs `site:manage`.
+
+  - Send **only the fields you change** — remove the rest (an empty string is refused; at least one field is required).
+  - `phone`, `email`, `city`, `mapLink`: `null` clears the value.
+  - `name`, `address`: non-empty strings, cannot be cleared.
+
+  Reply `data`: the saved site details (same shape as Get site details).
+  Errors: 400 `VALIDATION_FAILED` (message lists every problem), 403 `FORBIDDEN`, 404 `SITE_NOT_FOUND`.
+}

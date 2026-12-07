@@ -1,0 +1,42 @@
+meta {
+  name: Upload profile image
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{BASE_URL}}/v1/user/upload_user_profile_image
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "profilePicture": {
+  //     "payload": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+  //     "mimeType": "image/png"
+  //   }
+  // }
+
+  {
+    "profilePicture": {
+      "payload": "",
+      "mimeType": "image/jpeg"
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  My profile › Change photo. Sets or replaces the photo (the old one is deleted).
+
+  - `profilePicture.payload`: plain base64 of the image, **without** a `data:image/…;base64,` prefix.
+  - `profilePicture.mimeType`: optional, default `image/jpeg`.
+  - `userId`: optional, omit for yourself.
+
+  Keep the whole request under ~1 MB. Reply `data`: `{ profilePictureUrl }` (valid 24 h).
+}

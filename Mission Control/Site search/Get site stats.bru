@@ -1,0 +1,28 @@
+meta {
+  name: Get site stats
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/v1/site_ops/get_site_stats
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {}
+
+  {}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Header counts: every site the caller can view, by connectivity. No body. Needs `site:view`.
+
+  Reply `data`: `{ total, online, offline, degraded, unknown, unregistered, notChecked, computedAt }`.
+}

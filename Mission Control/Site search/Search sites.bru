@@ -1,0 +1,52 @@
+meta {
+  name: Search sites
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{BASE_URL}}/v1/site/get_all_sites
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "search": "kapoor",
+  //   "page": 1,
+  //   "limit": 20,
+  //   "platformVersion": "v2",
+  //   "connectivityStatus": "online",
+  //   "options": {
+  //     "includeFullDetails": false
+  //   }
+  // }
+
+  {
+    "search": "",
+    "page": 1,
+    "limit": 20,
+    "options": {
+      "includeFullDetails": false
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Search box, filters and paging. Needs `site:view`.
+
+  | Field | Notes |
+  |---|---|
+  | `search` | Name / lead id / site id; case, spaces and punctuation ignored; small typos allowed on letters-only queries |
+  | `page`, `limit` | Paging |
+  | `platformVersion` | Filter: `v1` \| `v2` (remove for all) |
+  | `connectivityStatus` | Filter: `online` \| `degraded` \| `offline` \| `unknown` \| `unregistered` (remove for all) |
+  | `options.includeFullDetails` | **Always send `false`** for lists (Shield defaults to `true`, which is heavy) |
+
+  Reply `data`: `{ sites: SiteDTO[], total, page, limit }`.
+}

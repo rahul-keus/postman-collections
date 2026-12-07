@@ -1,0 +1,44 @@
+meta {
+  name: List plugin versions
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{BASE_URL}}/v1/site_ops/list_plugin_versions
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "siteId": "6650f1c2a9b4e3d2c1f0a987",
+  //   "nodeId": "b8a1c3d4e5f6",
+  //   "pluginId": "kiotp.plugins.default.device.doorlock.plugin",
+  //   "page": 1,
+  //   "limit": 20
+  // }
+
+  {
+    "siteId": "",
+    "nodeId": "",
+    "pluginId": "",
+    "page": 1,
+    "limit": 20
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Store builds of one installed plugin on the build tag the node runs, newest first. Needs `site:view`.
+
+  - `pluginId`: from Get node configuration `plugins[].pluginId`.
+  - `limit`: default 20, max 100.
+
+  Reply `data`: `{ pluginId, buildTag, currentVersion, versions: [{ version, latest, current, publishedAt }], total, page, limit }`.
+  `buildTag`: `""` = prod; `null` = the node runs a build not in the store (empty list, cannot be changed here).
+}

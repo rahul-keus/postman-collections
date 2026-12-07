@@ -1,0 +1,35 @@
+meta {
+  name: Get node configuration
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{BASE_URL}}/v1/site_ops/get_node_configuration
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "siteId": "6650f1c2a9b4e3d2c1f0a987",
+  //   "nodeId": "b8a1c3d4e5f6"
+  // }
+
+  {
+    "siteId": "",
+    "nodeId": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Configuration tab: installed template and plugins with available updates. **V2 nodes only** (V1 → 409 `CAPABILITY_NOT_SUPPORTED`). Needs `site:view`.
+
+  Reply `data`: `{ synced, template: { templateId, name, version, latestTemplateId?, latestVersion?, updateAvailable } | null, plugins: [{ pluginId, name, buildTag, version, latestVersion?, updateAvailable }], updatesAvailable }`.
+  `synced: false` = the hub did not answer; the stored plugin list is shown.
+}

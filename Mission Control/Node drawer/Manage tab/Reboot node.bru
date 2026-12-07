@@ -1,0 +1,34 @@
+meta {
+  name: Reboot node
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{BASE_URL}}/v1/site_ops/reboot_node
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "siteId": "6650f1c2a9b4e3d2c1f0a987",
+  //   "nodeId": "manager"
+  // }
+
+  {
+    "siteId": "",
+    "nodeId": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  ⚠ **Reboots the hub** (V1 and V2). Needs `site:manage`. A manager reboot is refused while any node of the site is installing a plugin or updating its template.
+
+  Reply `data`: `{ accepted: true, operation }` (kind `reboot`). Follow with **Get node operation** — it succeeds once the node reports a new boot.
+}

@@ -1,0 +1,34 @@
+meta {
+  name: Get node details
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/v1/site_ops/get_node_details
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "siteId": "6650f1c2a9b4e3d2c1f0a987",
+  //   "nodeId": "b8a1c3d4e5f6"
+  // }
+
+  {
+    "siteId": "",
+    "nodeId": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Details tab. One node with `network` / `zigbee` read **live** (Shield waits ~5 s, then falls back to the stored copy). Needs `site:view`.
+
+  Reply `data`: the node overview plus `network` / `zigbee` as `{ value, live, observedAt } | null` (`live: false` = stored copy).
+}

@@ -1,0 +1,36 @@
+meta {
+  name: Get site overview
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/v1/site_ops/get_site_overview
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "siteId": "6650f1c2a9b4e3d2c1f0a987"
+  // }
+
+  {
+    "siteId": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  The whole page in one read. Needs `site:view`.
+
+  Reply `data`: `{ siteId, name, leadId, platformVersion, connectivity, features[], nodes[], details }`.
+  - `nodes`: manager first, then workers. Each has `nodeId` (use it in every node request), `role`, `name`, `template`, `localIp`, `connectivity`, `capabilities`, and the last reported `network` / `zigbee` as `{ value, observedAt } | null`.
+  - `details`: the client card (same as Get site details).
+
+  V2 nodes are read from the database; V1 nodes are read live (with stored fallback).
+}

@@ -1,0 +1,30 @@
+meta {
+  name: Get site QR (after create)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{BASE_URL}}/v1/site_ops/get_site_qr
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "siteId": "6650f1c2a9b4e3d2c1f0a987"
+  // }
+
+  {
+    "siteId": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  The QR shown right after creating the site. `siteId` = `data.site.id` from Create site. Same action as **Site view › Get site QR**; see that request for the reply.
+}

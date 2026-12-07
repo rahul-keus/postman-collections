@@ -1,0 +1,45 @@
+meta {
+  name: 2. Hub LAN – restore_backup (Platform Agent)
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://{{HUB_IP}}:8899/api/v1/agent/restore_backup
+  body: json
+  auth: none
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "backupId": "v2:3f2c9a7e-6b1d-4c8a-9e2f-1a2b3c4d5e6f",
+  //   "siteId": "6650f1c2a9b4e3d2c1f0a987",
+  //   "auth": {
+  //     "token": "<SESSION_TOKEN>",
+  //     "sessionId": "<SESSION_ID>"
+  //   }
+  // }
+
+  {
+    "backupId": "",
+    "siteId": "",
+    "auth": {
+      "token": "{{SESSION_TOKEN}}",
+      "sessionId": "{{SESSION_ID}}"
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  ⚠ **Restores the backup on the hub** — goes to the hub directly, not to Shield. Only works from the site LAN.
+
+  Body = `step.body` from Start restore plus your own `auth` (filled from the environment). The hub downloads the backup from Shield with this session.
+  Mission Control never sends `forceRestore`.
+
+  A refusal looks like `{ success: false, triggered: false, message }` — report it in step 4 so Shield closes the job.
+}

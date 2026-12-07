@@ -1,0 +1,50 @@
+meta {
+  name: Update user
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{BASE_URL}}/v1/user/update_user
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "user": {
+  //     "id": "6650e0b1a8c3d2e1f0a9b876",
+  //     "givenName": "Ravi Kumar",
+  //     "email": "ravi.kumar@example.com",
+  //     "phone": "+919876543210",
+  //     "dateOfBirth": 631152000000
+  //   }
+  // }
+
+  {
+    "user": {
+      "id": "",
+      "givenName": "",
+      "email": ""
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Partial update. `user.id` is **required** (your own id from Get user). Send only the fields you change — remove the others.
+
+  | Field | Notes |
+  |---|---|
+  | `givenName` | The full name (Shield stores one name) |
+  | `email` | |
+  | `phone` | Changing it **revokes all that user's sessions** |
+  | `dateOfBirth` | Epoch ms; `null` clears it |
+  | `role` | Role id; needs `access:manage` |
+
+  `profilePictureUrl` is ignored here — use the photo requests below. Reply has no `data`.
+}

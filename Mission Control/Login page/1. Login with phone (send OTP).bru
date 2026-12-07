@@ -1,0 +1,52 @@
+meta {
+  name: 1. Login with phone (send OTP)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{BASE_URL}}/v1/user/login_with_phone
+  body: json
+  auth: none
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "phoneNumber": "+919876543210",
+  //   "deviceOS": "Web",
+  //   "deviceModel": "Browser",
+  //   "deviceId": "mc-6b1d4c8a-9e2f"
+  // }
+
+  {
+    "phoneNumber": "",
+    "deviceOS": "Web",
+    "deviceModel": "Browser",
+    "deviceId": ""
+  }
+}
+
+script:post-response {
+  if (res.body && res.body.success && res.body.data && res.body.data.session) {
+    bru.setEnvVar("SESSION_ID", res.body.data.session.id);
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Sends an OTP by SMS to an existing ops user.
+
+  | Field | Notes |
+  |---|---|
+  | `phoneNumber` | With country code, e.g. `+91…` |
+  | `deviceOS` | Mission Control sends `Web` |
+  | `deviceModel` | Mission Control sends `Browser` |
+  | `deviceId` | Any stable id for this browser/device |
+
+  Reply `data`: `{ session: { id }, otpMeta?: { remainingAttempts, canResendAfter, sessionExpiresAt, isBlocked, blockedUntil, … } }` (otpMeta times are epoch **seconds**).
+  The post-response script stores `session.id` in `SESSION_ID`.
+}

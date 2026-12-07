@@ -1,0 +1,18 @@
+meta {
+  name: Restore
+  seq: 4
+}
+
+auth {
+  mode: inherit
+}
+
+docs {
+  Restore runs in **LAN mode** (V2 only, a replaced or unregistered Pi):
+  1. **1. Start restore** (Shield) — claims the node and returns the hub call to make.
+  2. **2. Hub LAN – restore_backup** — POST to the Platform Agent on the hub's LAN IP (you must be on the site LAN).
+  3. **3. Hub LAN – get_restore_status** — poll it (every `step.pollIntervalMs`), only after step 2 replied.
+  4. **4. Report restore progress** (Shield) — send each status reply from step 3 as `raw`. Stop when `done: true`, then follow **Get node operation** until the hub has rebooted.
+
+  Set the environment's `HUB_IP` to the hub's private IP.
+}

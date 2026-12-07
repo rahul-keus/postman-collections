@@ -1,0 +1,36 @@
+meta {
+  name: Get site QR
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{BASE_URL}}/v1/site_ops/get_site_qr
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "siteId": "6650f1c2a9b4e3d2c1f0a987"
+  // }
+
+  {
+    "siteId": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Needs `site:qr_access`. Switch on `format`, not on platform:
+  - `{ format: "payload", payload: { id, leadId, token: { id, value, expiry }, localUsers: [{ id, password }] }, expiresAt? }` — V2: render `payload` as QR JSON
+  - `{ format: "image", imageUrl, expiresAt }` — V1: a link to the QR PNG
+
+  ⚠ The payload carries a 24 h enrollment code and local-user passwords — do not share the reply.
+
+  Errors: 400 `INVALID_SITE_DATA` (V1), 503 `V1_CLOUD_UNAVAILABLE`.
+}

@@ -1,0 +1,29 @@
+meta {
+  name: 3. Hub LAN – get_restore_status (Platform Agent)
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://{{HUB_IP}}:8899/api/v1/agent/get_restore_status
+  body: json
+  auth: none
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {}
+
+  {}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Hub restore status. No body. Poll it only after step 2 replied.
+
+  Reply (Platform Agent): `{ success, data: { isRestoring, active: { backupId, startedAt, elapsed, forced, progress: { phase, label, step, totalSteps } } | null, last: { backupId, status, startedAt, finishedAt, error, forced } } }`.
+  Send the whole reply, unchanged, as `raw` in step 4.
+}

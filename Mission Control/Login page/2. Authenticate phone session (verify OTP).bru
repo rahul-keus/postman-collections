@@ -1,0 +1,40 @@
+meta {
+  name: 2. Authenticate phone session (verify OTP)
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{BASE_URL}}/v1/user/authenticate_phone_session
+  body: json
+  auth: none
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "otp": "814586"
+  // }
+
+  {
+    "otp": ""
+  }
+}
+
+script:post-response {
+  if (res.body && res.body.success && res.body.data) {
+    bru.setEnvVar("SESSION_TOKEN", res.body.data.token);
+    bru.setEnvVar("SESSION_ID", res.body.data.id);
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Verifies the OTP. Sent with header `x-session-id` = the `session.id` from step 1 (the collection header does this).
+
+  Reply `data`: `{ id, token, expiry }` — `id` is the session id (same as step 1), `token` the bearer token, `expiry` epoch ms.
+  The post-response script stores `token` in `SESSION_TOKEN`.
+}

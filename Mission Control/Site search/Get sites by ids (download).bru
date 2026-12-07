@@ -1,0 +1,43 @@
+meta {
+  name: Get sites by ids (download)
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{BASE_URL}}/v1/site/get_all_sites
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "siteIds": [
+  //     "6650f1c2a9b4e3d2c1f0a987",
+  //     "6650f1c2a9b4e3d2c1f0a988"
+  //   ],
+  //   "page": 1,
+  //   "limit": 2,
+  //   "options": {
+  //     "includeFullDetails": false
+  //   }
+  // }
+
+  {
+    "siteIds": [],
+    "page": 1,
+    "limit": 1,
+    "options": {
+      "includeFullDetails": false
+    }
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  The "Download" banner: reads the picked sites. Same action as Search sites, filtered by `siteIds`; set `limit` to the number of ids.
+}

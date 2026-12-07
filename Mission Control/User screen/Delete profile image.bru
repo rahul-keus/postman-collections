@@ -1,0 +1,28 @@
+meta {
+  name: Delete profile image
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{BASE_URL}}/v1/user/delete_user_profile_image
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "userId": "6650e0b1a8c3d2e1f0a9b876"
+  // }
+
+  {}
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  My profile › Remove photo. Empty body = yourself. Succeeds even when there is no photo. Reply has no `data`.
+}

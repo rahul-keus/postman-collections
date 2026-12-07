@@ -1,0 +1,34 @@
+meta {
+  name: Start backup
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{BASE_URL}}/v1/site_ops/start_backup
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "siteId": "6650f1c2a9b4e3d2c1f0a987",
+  //   "nodeId": "b8a1c3d4e5f6"
+  // }
+
+  {
+    "siteId": "",
+    "nodeId": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  ⚠ **Runs a backup on the hub.** Needs `site:manage`; the node needs Platform Agent ≥ 1.6.0 (`capabilities.backup`).
+
+  Reply `data`: `{ accepted: true, operation }` (kind `backup`, steps preparing → saving → uploading). Follow with **Get node operation**.
+}

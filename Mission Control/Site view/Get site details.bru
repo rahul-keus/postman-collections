@@ -1,0 +1,32 @@
+meta {
+  name: Get site details
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{BASE_URL}}/v1/site_ops/get_site_details
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "siteId": "6650f1c2a9b4e3d2c1f0a987"
+  // }
+
+  {
+    "siteId": ""
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  The client details card on its own. (Mission Control reads it from Get site overview's `details`.) Needs `site:view`.
+
+  Reply `data`: `{ client: { name, phone, email, address, city, mapLink }, deployment: { siteId, leadId, … } }`.
+}

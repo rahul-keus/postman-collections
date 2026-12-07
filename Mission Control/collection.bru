@@ -1,0 +1,51 @@
+meta {
+  name: Mission Control
+}
+
+headers {
+  x-session-id: {{SESSION_ID}}
+}
+
+auth {
+  mode: bearer
+}
+
+auth:bearer {
+  token: {{SESSION_TOKEN}}
+}
+
+docs {
+  # Mission Control — Shield APIs per screen
+
+  Every action Mission Control (apps/mission-control) calls, grouped by the screen that calls it.
+  All of them are Shield actions on the HTTP gateway: `POST {{BASE_URL}}/v1/{service}/{action}`.
+
+  > Mission Control itself sends only login / logout over HTTP; everything else goes over cloud
+  > NATS (`shield.api`) with the same body. The HTTP gateway serves the same actions with the
+  > same body and reply, so they can be tried from here.
+
+  ## Getting a session (do this first)
+  1. Pick an environment (Local / Dev / Prod).
+  2. **Login page › 1. Login with phone (send OTP)** — fill `phoneNumber`. The script saves `data.session.id` into `SESSION_ID`.
+  3. **Login page › 2. Authenticate phone session (verify OTP)** — fill `otp`. The script saves `data.token` into `SESSION_TOKEN`.
+  4. Every other request now sends `Authorization: Bearer {{SESSION_TOKEN}}` and `x-session-id: {{SESSION_ID}}` (set here at collection level).
+
+  The user must already exist in Shield (ops users are created by an admin). The session lasts 60 days, at most 5 per user.
+
+  ## Request bodies
+  Each body has a commented-out **example** on top and an **empty object** below it. Fill the empty
+  object using the example. Bruno drops the `//` lines before sending.
+
+  ## Replies
+  Every action answers `{ success, data?, error?: { statusCode, code, message } }`. On failure the
+  HTTP status is `error.statusCode`; on success it is always 200.
+
+  ## Permissions
+  - `site:view` — every read on the site and node screens
+  - `site:qr_access` — Get site QR
+  - `site:manage` — Create site, Update site details, List template versions, every Configuration / Manage start, Report restore progress
+
+  ## Source of truth
+  - Shield: `apps/project-shield/backend/src/shared/application/dtos/{user,site,site-ops}/`
+  - Mission Control mirror: `apps/mission-control/src/lib/contracts/shield/`
+}

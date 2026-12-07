@@ -1,0 +1,62 @@
+meta {
+  name: 4. Report restore progress
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{BASE_URL}}/v1/site_ops/report_restore_progress
+  body: json
+  auth: inherit
+}
+
+body:json {
+  // ── Example (copy values into the object below) ──
+  // {
+  //   "siteId": "6650f1c2a9b4e3d2c1f0a987",
+  //   "nodeId": "b8a1c3d4e5f6",
+  //   "raw": {
+  //     "success": true,
+  //     "data": {
+  //       "isRestoring": true,
+  //       "active": {
+  //         "backupId": "v2:3f2c9a7e-6b1d-4c8a-9e2f-1a2b3c4d5e6f",
+  //         "startedAt": 1764930000000,
+  //         "elapsed": "42s",
+  //         "forced": false,
+  //         "progress": {
+  //           "phase": "DOWNLOADING",
+  //           "label": "Downloading backup",
+  //           "step": 2,
+  //           "totalSteps": 12
+  //         }
+  //       },
+  //       "last": {
+  //         "backupId": null,
+  //         "status": "NEVER_RUN",
+  //         "startedAt": null,
+  //         "finishedAt": null,
+  //         "error": null,
+  //         "forced": null
+  //       }
+  //     }
+  //   }
+  // }
+
+  {
+    "siteId": "",
+    "nodeId": "",
+    "raw": {}
+  }
+}
+
+settings {
+  encodeUrl: true
+}
+
+docs {
+  Needs `site:manage`. `raw` = the hub's reply from step 2 or step 3, **unchanged** (max 16 KB).
+
+  Reply `data`: `{ operation, done }`. `done: true` = stop polling the hub (not "finished"): a running restore then waits for the hub's reboot — follow **Get node operation**.
+  `operation: null` = no restore on the node.
+}
